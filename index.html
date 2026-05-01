@@ -16,13 +16,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  /* Sandeep brand colours - exact hex unknown from public surfaces.
-     Using deep navy/charcoal with warm gold as placeholder.
-     Brand colours locked with Sandeep on Day 1 of install. */
-  :root{--bg-deep:#080c12;--bg-elev:#0f1420;--bg-card:rgba(15,20,32,0.75);--accent:#2563a8;--accent-bright:#3b7dd8;--accent-soft:rgba(37,99,168,0.08);--gold:#c8a04a;--text-primary:#f0ede6;--text-secondary:#b0a898;--text-muted:#72685a;--border:rgba(37,99,168,0.18);--border-strong:rgba(37,99,168,0.42)}
+  :root{--bg-deep:#080c12;--bg-elev:#0f1420;--bg-card:rgba(15,20,32,0.75);--accent:#fd9743;--accent-bright:#f47c20;--accent-soft:rgba(253,151,67,0.08);--gold:#fd9743;--text-primary:#f0ede6;--text-secondary:#b0a898;--text-muted:#72685a;--border:rgba(253,151,67,0.18);--border-strong:rgba(253,151,67,0.42)}
   html{scroll-behavior:smooth}
   body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg-deep);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
-  body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 10% 0%,rgba(37,99,168,0.09),transparent 50%),radial-gradient(circle at 90% 100%,rgba(37,99,168,0.06),transparent 50%);pointer-events:none;z-index:0}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 10% 0%,rgba(253,151,67,0.09),transparent 50%),radial-gradient(circle at 90% 100%,rgba(253,151,67,0.06),transparent 50%);pointer-events:none;z-index:0}
   .container{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   .container-narrow{max-width:780px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-0.01em;line-height:1.15}
@@ -39,7 +36,16 @@
   .hero-sub{font-size:18px;color:var(--text-secondary);max-width:680px;margin:0 auto 32px;line-height:1.65;text-align:center;text-wrap:pretty}
   .hero-meta{text-align:center;margin:0 auto 40px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted)}
   .hero-meta span{margin:0 14px}
-  .cta-primary{display:inline-block;padding:18px 44px;background:var(--accent);color:#fff;border-radius:3px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;box-shadow:0 12px 30px rgba(37,99,168,0.25)}
+  .video-label{text-align:center;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .video-wrap{position:relative;padding-bottom:56.25%;margin:0 auto 14px;max-width:880px;border-radius:6px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 30px 80px rgba(0,0,0,0.6);background:linear-gradient(135deg,#0f1420,#080c12);cursor:pointer}
+  .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .video-poster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,rgba(253,151,67,0.18),transparent 60%),linear-gradient(135deg,#0f1420,#080c12)}
+  .video-poster .play-btn{position:absolute;width:84px;height:84px;border-radius:50%;background:rgba(253,151,67,0.92);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(253,151,67,0.5);transition:all 0.3s ease;border:3px solid rgba(255,255,255,0.95)}
+  .video-wrap:hover .video-poster .play-btn{transform:scale(1.08);background:var(--accent-bright)}
+  .video-poster .play-btn::after{content:"";display:block;width:0;height:0;border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff;margin-left:6px}
+  .video-poster .video-source-label{position:absolute;bottom:14px;right:18px;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-secondary);background:rgba(0,0,0,0.65);padding:6px 12px;border-radius:2px}
+  .video-note{font-size:12px;color:var(--text-muted);font-style:italic;letter-spacing:0.04em;margin:0 auto 32px;max-width:680px;line-height:1.55}
+  .cta-primary{display:inline-block;padding:18px 44px;background:var(--accent);color:#fff;border-radius:3px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;box-shadow:0 12px 30px rgba(253,151,67,0.25)}
   .cta-primary:hover{background:var(--accent-bright);transform:translateY(-2px)}
   .brand-note{margin-top:28px;text-align:center;font-size:12px;color:var(--text-muted);font-style:italic;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.6}
   section{padding:80px 0}
@@ -111,8 +117,15 @@
 <h1>Stop describing the problem.<br><em>Start building the system.</em></h1>
 <p class="hero-sub">The principles behind the TEDx talk, translated into a structured framework. Six modules. Your pace. A system that compounds regardless of your starting point.</p>
 <p class="hero-meta"><span>Self-Paced</span>·<span>Open Enrolment</span>·<span>India Context</span></p>
+<div class="video-label">A Word From Sandeep · @wealthysandeep</div>
+<div class="video-wrap" id="hero-video" role="button" tabindex="0" aria-label="Play sample video from @wealthysandeep">
+<div class="video-poster">
+<div class="play-btn"></div>
+<span class="video-source-label">Sample · @wealthysandeep · TEDx Speaker</span>
+</div>
+</div>
+<p class="video-note">Sample video pulled from your YouTube channel to help visualise. Swap to your custom 4-min VSL on day one of the install.</p>
 <a href="#enrol" class="cta-primary">Take the Wealth Readiness Scorecard</a>
-<p class="brand-note">Sample landing page built by AG1 Consulting. Brand colours and final copy locked with Sandeep on day one of the install.</p>
 </div>
 </section>
 
@@ -141,7 +154,7 @@
 </div>
 </section>
 
-<section style="background:linear-gradient(180deg,transparent,rgba(37,99,168,0.04),transparent)">
+<section style="background:linear-gradient(180deg,transparent,rgba(253,151,67,0.04),transparent)">
 <div class="container">
 <div class="section-eyebrow">The Framework</div>
 <h2 class="section-title">Six modules. <em>One installed system.</em></h2>
@@ -210,7 +223,7 @@
 </div>
 </section>
 
-<section style="background:linear-gradient(180deg,transparent,rgba(37,99,168,0.04),transparent)">
+<section style="background:linear-gradient(180deg,transparent,rgba(253,151,67,0.04),transparent)">
 <div class="container">
 <div class="section-eyebrow">What Students Say</div>
 <h2 class="section-title">The proof is in the students, <em>not the page.</em></h2>
@@ -240,7 +253,7 @@
 </div>
 </section>
 
-<section id="enrol" style="background:linear-gradient(180deg,transparent,rgba(37,99,168,0.04),transparent)">
+<section id="enrol" style="background:linear-gradient(180deg,transparent,rgba(253,151,67,0.04),transparent)">
 <div class="container-narrow">
 <div class="section-eyebrow">Start Here</div>
 <h2 class="section-title">Take the Wealth Readiness Scorecard.</h2>
@@ -270,10 +283,27 @@
 <footer>
 <div class="container">
 <p class="footer-meta">Wealth Readiness Course · Sandeep Gupta · 2026</p>
-<p class="footer-disclaimer">Sample landing page built by AG1 Consulting. Brand colours and final copy locked with Sandeep on day one of the install. Not financial advice.</p>
+<p class="footer-disclaimer">Sample landing page built by AG1 Consulting. Copy and final colour confirmation with Sandeep on Day 1 of the install. Not financial advice.</p>
 </div>
 </footer>
 
 <script src="//embed.typeform.com/next/embed.js"></script>
+<script>
+(function(){
+  var v = document.getElementById('hero-video');
+  if(!v) return;
+  function load(){
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube.com/embed?listType=user_uploads&list=wealthysandeep&autoplay=1&rel=0';
+    iframe.setAttribute('allow','accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen','');
+    iframe.frameBorder = '0';
+    v.innerHTML = '';
+    v.appendChild(iframe);
+  }
+  v.addEventListener('click', load);
+  v.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); load(); }});
+})();
+</script>
 </body>
 </html>
